@@ -1,0 +1,162 @@
+{
+    "icon": "cog-box",
+    "global": {
+        "js": ["actuators.service.js"],
+        "html": [],
+        "css": []
+    },
+    "config": {
+        "js": [
+            "actuators.config.js",
+            "actuator-led.component.js",
+            "actuator-relay.component.js",
+            "actuator-button.component.js"
+        ],
+        "html": ["actuators.config.html"],
+        "css": []
+    },
+    "widgets": {
+        "actuatorled": {
+            "header": {
+                "icon": "led-outline"
+            },
+            "content": {
+                "layout": {
+                    "align": "center center"
+                },
+                "items": [
+                    {
+                        "icon": "led-outline",
+                        "style": "icon-xl",
+                        "condition": {
+                            "attr": "on",
+                            "operator": "===",
+                            "value": false
+                        }
+                    },
+                    {
+                        "icon": "led-on",
+                        "style": "icon-xl md-accent",
+                        "condition": {
+                            "attr": "on",
+                            "operator": "===",
+                            "value": true
+                        }
+                    }
+                ]
+            },
+            "footer": [
+                {
+                    "type": "button",
+                    "icon": "led-on",
+                    "tooltip": "Turn on",
+                    "action": {
+                        "command": "turn_on",
+                        "to": "actuators"
+                    }
+                },
+                {
+                    "type": "button",
+                    "icon": "led-outline",
+                    "tooltip": "Turn off",
+                    "action": {
+                        "command": "turn_off",
+                        "to": "actuators"
+                    }
+                }
+            ]
+        },
+        "actuatorrelay": {
+            "header": {
+                "icon": "link-box-outline"
+            },
+            "content": {
+                "layout": {
+                    "align": "center center"
+                },
+                "items": [
+                    {
+                        "icon": "link-box-outline",
+                        "style": "icon-xl",
+                        "condition": {
+                            "attr": "on",
+                            "operator": "===",
+                            "value": false
+                        }
+                    },
+                    {
+                        "icon": "link-box",
+                        "style": "icon-xl md-accent",
+                        "condition": {
+                            "attr": "on",
+                            "operator": "===",
+                            "value": true
+                        }
+                    }
+                ]
+            },
+            "footer": [
+                {
+                    "type": "button",
+                    "icon": "square-rounded",
+                    "tooltip": "Turn on",
+                    "action": {
+                        "command": "turn_on",
+                        "to": "actuators"
+                    }
+                },
+                {
+                    "type": "text",
+                    "icon": "update",
+                    "attr": "update",
+                    "tooltip": "Last update"
+                },
+                {
+                    "type": "button",
+                    "icon": "square-rounded-outline",
+                    "tooltip": "Turn off",
+                    "action": {
+                        "command": "turn_off",
+                        "to": "actuators"
+                    }
+                }
+            ]
+        },
+        "actuatorbutton": {
+            "header": {
+                "icon": "toggle-switch-off-outline"
+            },
+            "content": {
+                "layout": {
+                    "align": "center center"
+                },
+                "items": [
+                    {
+                        "icon": "toggle-switch-off-outline",
+                        "style": "icon-xl",
+                        "condition": {
+                            "attr": "on",
+                            "operator": "===",
+                            "value": false
+                        }
+                    },
+                    {
+                        "icon": "toggle-switch",
+                        "style": "icon-xl md-accent",
+                        "condition": {
+                            "attr": "on",
+                            "operator": "===",
+                            "value": true
+                        }
+                    }
+                ]
+            },
+            "footer": [
+                {
+                    "label": ""
+                }
+            ]
+        }
+    }
+}
+

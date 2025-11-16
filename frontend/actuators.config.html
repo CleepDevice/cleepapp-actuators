@@ -1,0 +1,33 @@
+<div layout="column" ng-cloak class="module-padding">
+
+    <config-tabs cl-tabs="$ctrl.tabs">
+        <div id="list">
+            <config-list
+                cl-items="$ctrl.actuators"
+                cl-on-select="$ctrl.onActuatorsSelected(selections)"
+            ></config-list>
+        </div>
+        <div id="add">
+            <config-section cl-title="Select actuator type" cl-icon="cogs"></config-section>
+            <config-select
+                cl-title="Actuator type"
+                cl-options="$ctrl.actuatorTypes" cl-model="$ctrl.actuator"
+            ></config-select>
+            <br/>
+
+            <config-section cl-title="Configure actuator" cl-icon="pencil-outline"></config-section>
+            <config-actuator-led
+                ng-if="$ctrl.actuator==='led'"
+                update-devices="$ctrl.updateDevices()"
+            ></config-actuator-led>
+            <config-actuator-relay
+                ng-if="$ctrl.actuator==='relay'"
+                update-devices="$ctrl.updateDevices()"
+            ></config-actuator-relay>
+            <config-actuator-button
+                ng-if="$ctrl.actuator==='button'"
+                update-devices="$ctrl.updateDevices()"
+            ></config-actuator-button>
+        </div>
+    </config-tabs>
+</div>
